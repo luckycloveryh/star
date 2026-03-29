@@ -30,6 +30,15 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+
+      # 👇 新增的 Git 全局配置步骤（放在Checkout之后，环境安装之前）
+      - name: Git Configuration
+        run: |
+          git config --global core.quotePath false
+          git config --global core.autocrlf false
+          git config --global core.safecrlf true
+          git config --global core.ignorecase false
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:

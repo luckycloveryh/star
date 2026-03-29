@@ -1,0 +1,24 @@
+<footer class="article-time">
+    <div>
+        {{ partial "helper/icon" "calendar" }}
+        <time class="article-time--published">
+            {{ .Date.Format (default "Jan 02, 2006" .Site.Params.dateFormat.published) }}
+        </time>
+    </div>
+
+    <div>
+        {{ partial "helper/icon" "clock" }}
+        <time class="article-time--updated">
+            {{ .Lastmod.Format (default "Jan 02, 2006" .Site.Params.dateFormat.lastUpdated) }}
+        </time>
+    </div>
+
+    {{ if .ReadingTime }}
+    <div>
+        {{ partial "helper/icon" "duration" }}
+        <time class="article-time--reading">
+            {{ T "article.readingTime" .ReadingTime }}
+        </time>
+    </div>
+    {{ end }}
+</footer>

@@ -1,18 +1,28 @@
-# Change baseurl before deploy
+# 部署前的基础 URL 设置
 baseurl      = "https://starter.stack.cai.im/"
-languageCode = "en-us"
-title        = "Hugo Theme Stack Starter"
+languageCode = "zh-cn"
+title        = "Xiao Yang肖恩"
 
-# Theme i18n support
-# See all available values at https://github.com/CaiJimmy/hugo-theme-stack/tree/master/i18n
-defaultContentLanguage = "en"
+# 主题多语言支持
+# 这里的 zh-cn 会让主题自带的按钮（如搜索、归档）变成中文
+defaultContentLanguage = "zh-cn"
 
-# Set hasCJKLanguage to true if DefaultContentLanguage is in [zh-cn ja ko]
-# This will make .Summary and .WordCount behave correctly for CJK languages.
-hasCJKLanguage = false
+# 关键设置：开启中文统计支持
+# 设为 true 后，文章的字数统计和摘要提取才能对中文生效
+hasCJKLanguage = true
 
-# Change it to your Disqus shortname before using
+# 评论系统设置
 disqusShortname = "hugo-theme-stack"
 
 [pagination]
     pagerSize = 5
+
+[markup.goldmark.renderHooks.image]
+    renderLink = true
+
+# 文章更新时间逻辑设置
+[frontmatter]
+    lastmod = [":git", ":fileModTime", "lastmod", "date"]
+
+# 允许从 Git 获取提交信息
+enableGitInfo = true
